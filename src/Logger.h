@@ -26,7 +26,7 @@ private:
     template <typename ...T>
     static void log(LogLevel logLevel, TerminalColor levelColor, const char *levelName, const char *format, T &&...args) {
         if (logLevel > showLevel) return;
-        auto formatted = fmt::format(format, std::forward<T>(args)...);
+        auto formatted = fmt::format(fmt::runtime(format), std::forward<T>(args)...);
 
         {
             std::lock_guard lock(mutex);
